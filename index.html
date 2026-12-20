@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakub Sztuk — materiały do rekrutacji, Head of Post-Production</title>
+<!-- MAKIETA (Etap 23). Linki są lokalne; po publikacji podmień adresy w trzech przyciskach. -->
+<style>
+@font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--key:#00B140;--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--key);color:#000;-webkit-font-smoothing:antialiased}
+main{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:end;padding-left:var(--pad);overflow:hidden}
+.txt{align-self:center;padding:48px 0;max-width:46rem}
+.kto{font-size:clamp(.95rem,1.2vw,1.1rem);font-weight:650}
+h1{font-size:clamp(2.6rem,min(6.6vw,11svh),7.2rem);line-height:.92;letter-spacing:-.045em;font-weight:800;font-stretch:88%;margin-top:.35em}
+.lead{font-size:clamp(1.1rem,1.55vw,1.5rem);line-height:1.4;margin-top:1em;max-width:30em}
+.przyciski{display:flex;flex-direction:column;gap:12px;margin-top:2em;max-width:30rem}
+.przyciski a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;background:#000;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(1.05rem,1.3vw,1.25rem);transition:background .2s,color .2s,transform .2s}
+.przyciski a::after{content:"→";font-weight:400}
+.przyciski a.pdf::after{content:"↓"}
+.przyciski a:hover,.przyciski a:focus-visible{background:#fff;color:#000;transform:translateX(4px)}
+.przyciski a:focus-visible{outline:2px solid #000;outline-offset:3px}
+.kontakt{margin-top:1.8em;display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:650;font-size:clamp(1rem,1.2vw,1.15rem)}
+.kontakt a{color:#000;text-decoration:none}
+.kontakt a:hover,.kontakt a:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.foto{align-self:end;justify-self:center;width:min(100%,46vw);height:min(92svh,52vw);object-fit:contain;object-position:50% 100%;display:block}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;padding:0 var(--pad)}
+ .foto{order:-1;width:min(62vw,270px);height:auto;margin:24px auto 0}
+ .txt{padding:22px 0 40px}
+ h1{font-size:12.4vw}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="txt">
+    <p class="kto">Jakub Sztuk · kandydat na Head of Post&#8209;Production</p>
+    <!-- Imię adresatki: tylko tutaj -->
+    <h1>Dzień dobry, Pani&nbsp;Katarzyno</h1>
+    <p class="lead">Jestem autorem zdjęć i&nbsp;producentem; zbudowałem od zera dział video w&nbsp;Pomelo i&nbsp;Well Be Studio. Poniżej materiały do rekrutacji na stanowisko Head of Post&#8209;Production.</p>
+    <nav class="przyciski" aria-label="Materiały">
+      <a href="prezentacja/">Zobacz stronę (5&nbsp;minut)</a>
+      <a class="pdf" href="pdf/Jakub-Sztuk-CV.pdf" download>Pobierz CV (PDF)</a>
+      <a class="pdf" href="pdf/Jakub-Sztuk-prezentacja.pdf" download>Prezentacja w&nbsp;PDF</a>
+    </nav>
+    <p class="kontakt"><a href="tel:+48666602359">+48 666 602 359</a><a href="mailto:sztukjakubdop@gmail.com">sztukjakubdop@gmail.com</a></p>
+  </div>
+  <img class="foto" src="assets/jakub-portret-ostra-krawedz.png" width="1100" height="1262" alt="Jakub Sztuk, portret">
+</main>
+</body>
+</html>
