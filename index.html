@@ -4,52 +4,137 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jakub Sztuk — materiały do rekrutacji, Head of Post-Production</title>
-<!-- MAKIETA (Etap 23). Linki są lokalne; po publikacji podmień adresy w trzech przyciskach. -->
+<title>Jakub Sztuk — materiały</title>
+<script>
+/* ══ WSZYSTKIE ADRESY MATERIAŁÓW — TYLKO TUTAJ ══
+   Teraz lokalne (makieta). Po publikacji podmień na adresy publiczne. */
+var LINKI = {
+  prezentacja: "prezentacja/",                          // pełna prezentacja (strona)
+  film:        "film/Jakub-Sztuk-film.mp4", // film-wizytówka (otwiera się w oknie na tej stronie)
+  cv:          "pdf/Jakub-Sztuk-CV.pdf",
+  cvRozszerzone: "pdf/Jakub-Sztuk-CV-rozszerzone.pdf",
+  prezentacjaPdf: "pdf/Jakub-Sztuk-prezentacja.pdf"
+};
+</script>
 <style>
 @font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--key:#00B140;--pad:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--key);color:#000;-webkit-font-smoothing:antialiased}
-main{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:end;padding-left:var(--pad);overflow:hidden}
-.txt{align-self:center;padding:48px 0;max-width:46rem}
-.kto{font-size:clamp(.95rem,1.2vw,1.1rem);font-weight:650}
-h1{font-size:clamp(2.6rem,min(6.6vw,11svh),7.2rem);line-height:.92;letter-spacing:-.045em;font-weight:800;font-stretch:88%;margin-top:.35em}
-.lead{font-size:clamp(1.1rem,1.55vw,1.5rem);line-height:1.4;margin-top:1em;max-width:30em}
-.przyciski{display:flex;flex-direction:column;gap:12px;margin-top:2em;max-width:30rem}
-.przyciski a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;background:#000;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(1.05rem,1.3vw,1.25rem);transition:background .2s,color .2s,transform .2s}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--key);color:#000;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* okładka — reguły jak .hero w strona-v3/styl.css (bez paska, więc --bar = 0) */
+.hero{position:relative;background:var(--key);min-height:100svh;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:end;overflow:hidden;padding-left:var(--pad)}
+.hero-txt{align-self:center;padding:56px 0;position:relative;z-index:2}
+.haslo{font-size:clamp(3.1rem,8.4vw,9.4rem);line-height:.9;letter-spacing:-.05em;font-weight:800;font-stretch:88%}
+.kto{font-size:clamp(1.5rem,2.5vw,2.5rem);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin-top:.45em}
+.kto span{display:block}.kto span+span{font-weight:400}
+.lead{font-size:clamp(1.1rem,1.65vw,1.6rem);line-height:1.38;max-width:44rem;margin-top:1em}
+.hero-img{width:100%;height:auto;aspect-ratio:1100/1262;object-fit:contain;object-position:50% 100%;display:block}
+
+/* przyciski */
+.przyciski{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.6em;max-width:44rem}
+.przyciski a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:#000;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(.95rem,1.15vw,1.15rem);line-height:1.2;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.przyciski a.glowny{grid-column:1/-1;font-size:clamp(1.1rem,1.45vw,1.45rem)}
 .przyciski a::after{content:"→";font-weight:400}
+.przyciski a.film::after{content:"▶";font-size:.8em}
 .przyciski a.pdf::after{content:"↓"}
-.przyciski a:hover,.przyciski a:focus-visible{background:#fff;color:#000;transform:translateX(4px)}
-.przyciski a:focus-visible{outline:2px solid #000;outline-offset:3px}
-.kontakt{margin-top:1.8em;display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:650;font-size:clamp(1rem,1.2vw,1.15rem)}
+.przyciski a:hover,.przyciski a:focus-visible{background:#fff;color:#000;transform:translateY(-2px)}
+.przyciski a:focus-visible,.kontakt a:focus-visible,.ik-links a:focus-visible{outline:2px solid #000;outline-offset:3px}
+
+/* kontakt + ikony (jak stopka strony głównej; hover czarny, nic nie znika) */
+.kontakt{margin-top:1.4em;display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:650;font-size:clamp(1rem,1.2vw,1.15rem)}
 .kontakt a{color:#000;text-decoration:none}
-.kontakt a:hover,.kontakt a:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.foto{align-self:end;justify-self:center;width:min(100%,46vw);height:min(92svh,52vw);object-fit:contain;object-position:50% 100%;display:block}
-@media(max-width:900px){
- main{grid-template-columns:1fr;padding:0 var(--pad)}
- .foto{order:-1;width:min(62vw,270px);height:auto;margin:24px auto 0}
- .txt{padding:22px 0 40px}
- h1{font-size:12.4vw}
+.kontakt a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ik-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:1em}
+.ik-links a{position:relative;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#000}
+.ik-links svg{width:28px;height:28px;fill:currentColor;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ik-links svg[fill=none]{fill:none}
+.ik-links .fp-logo{height:16px;width:auto;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ik-links .www span{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.ik-links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:#000;transform:scaleX(0);transition:transform .25s}
+.ik-links a:hover::after,.ik-links a:focus-visible::after{transform:scaleX(1)}
+.ik-links a:hover svg,.ik-links a:focus-visible svg,.ik-links a:hover .fp-logo,.ik-links a:focus-visible .fp-logo{color:#000;opacity:1;transform:scale(1.12)}
+
+/* desktop: skalowanie od wysokości okna, portret duży na dolnej krawędzi, przesunięty bliżej tekstu (jak okładka) */
+/* 20.12 popr. 2: blok tekstu wyśrodkowany w pionie (nagłówek na wysokości czoła/oczu), wszystko większe, kolumna tekstu ~46% */
+@media(min-width:821px){
+ .hero{height:100svh;min-height:560px;--ph:calc(max(560px,100svh) / .885);grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .hero-txt{align-self:center;padding:clamp(16px,3svh,48px) 0}
+ .haslo{font-size:clamp(3rem,min(9vw,17svh),11rem)}
+ .kto{font-size:clamp(1.35rem,min(2.5vw,4.6svh),3rem);margin-top:.5em}
+ .lead{font-size:clamp(1.125rem,min(1.6vw,2.9svh),1.6rem);margin-top:clamp(.6em,1.8svh,1.1em)}
+ .przyciski{margin-top:clamp(.9em,2.8svh,2em);gap:10px;max-width:none}
+ .przyciski a{min-height:56px;padding:12px 20px;font-size:clamp(1.0625rem,min(1.2vw,2.4svh),1.3rem)}
+ .przyciski a.glowny{min-height:clamp(56px,8svh,72px);font-size:clamp(1.15rem,min(1.55vw,3svh),1.6rem)}
+ .kontakt{margin-top:clamp(.8em,2.2svh,1.4em);font-size:clamp(1rem,min(1.25vw,2.3svh),1.2rem)}
+ .ik-links{margin-top:clamp(.6em,1.6svh,1em)}
+ .ik-links svg{width:30px;height:30px}
+ .ik-links .fp-logo{height:17px}
+ .hero-img{position:relative;align-self:unsafe end;justify-self:center;height:min(var(--ph),62vw);width:auto;max-width:none;left:calc(min(var(--ph),62vw) * -.12)}
 }
+/* węższe okna: przyciski w jednej kolumnie, żeby napisy się nie łamały */
+@media(min-width:821px) and (max-width:1180px){.przyciski{grid-template-columns:1fr}}
+@media(min-width:1400px){.przyciski a{white-space:nowrap;font-size:clamp(1.0625rem,min(1.1vw,2.4svh),1.25rem)}}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;padding-right:var(--pad)}
+ .hero-img{order:-1;width:min(50vw,210px);margin:16px auto 0}
+ .hero-txt{padding:10px 0 36px}
+ .haslo{font-size:15.5vw}
+ .kto{font-size:clamp(1.3rem,6vw,1.8rem)}
+ .lead{font-size:1.125rem}
+ .przyciski{grid-template-columns:1fr}
+ .przyciski a{min-height:54px;font-size:1.0625rem}
+}
+
+/* okno z filmem */
+dialog.film-okno{border:0;padding:0;background:#000;width:min(92vw,calc(86svh * 16 / 9));max-width:none;margin:auto;overflow:visible}
+dialog.film-okno::backdrop{background:rgba(0,0,0,.86)}
+dialog.film-okno video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.zamknij{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font:700 1rem Archivo,system-ui,sans-serif;cursor:pointer;padding:8px 0}
+.zamknij:hover,.zamknij:focus-visible{text-decoration:underline;text-underline-offset:4px;outline:none}
 </style>
 </head>
 <body>
-<main>
-  <div class="txt">
-    <p class="kto">Jakub Sztuk · kandydat na Head of Post&#8209;Production</p>
-    <!-- Imię adresatki: tylko tutaj -->
-    <h1>Dzień dobry, Pani&nbsp;Katarzyno</h1>
-    <p class="lead">Jestem autorem zdjęć i&nbsp;producentem; zbudowałem od zera dział video w&nbsp;Pomelo i&nbsp;Well Be Studio. Poniżej materiały do rekrutacji na stanowisko Head of Post&#8209;Production.</p>
+<main class="hero">
+  <div class="hero-txt">
+    <h1 class="haslo">Dzień dobry.</h1>
+    <p class="kto"><span>Jakub Sztuk,</span> <span>kandydat na Head of&nbsp;Post&#8209;Production</span></p>
+    <p class="lead">Poniżej komplet materiałów do rekrutacji: pełna prezentacja, film i&nbsp;CV.</p>
     <nav class="przyciski" aria-label="Materiały">
-      <a href="prezentacja/">Zobacz stronę (5&nbsp;minut)</a>
-      <a class="pdf" href="pdf/Jakub-Sztuk-CV.pdf" download>Pobierz CV (PDF)</a>
-      <a class="pdf" href="pdf/Jakub-Sztuk-prezentacja.pdf" download>Prezentacja w&nbsp;PDF</a>
+      <a class="glowny" data-link="prezentacja">Zobacz pełną prezentację</a>
+      <a class="film" data-link="film" role="button">Obejrzyj film</a>
+      <a class="pdf" data-link="cv" download>Pobierz CV (PDF)</a>
+      <a class="pdf" data-link="cvRozszerzone" download>Pobierz CV rozszerzone (PDF)</a>
+      <a class="pdf" data-link="prezentacjaPdf" download>Pobierz prezentację (PDF)</a>
     </nav>
     <p class="kontakt"><a href="tel:+48666602359">+48 666 602 359</a><a href="mailto:sztukjakubdop@gmail.com">sztukjakubdop@gmail.com</a></p>
+    <p class="ik-links"><a href="https://vimeo.com/sztukjakub" target="_blank" rel="noopener" aria-label="Vimeo" title="Vimeo"><svg viewBox="0 0 24 24"><path d="M22 7.4c-.1 1.9-1.4 4.5-4 7.8-2.6 3.4-4.8 5.1-6.6 5.1-1.1 0-2.1-1-2.8-3.1L7 10.8c-.6-2-1.2-3.1-1.8-3.1-.1 0-.7.3-1.5.9L2.8 7.5l2.8-2.4c1.3-1.1 2.2-1.7 2.8-1.7 1.5-.1 2.5.9 2.8 3.1.4 2.4.6 3.9.7 4.4.4 1.9.9 2.9 1.4 2.9.4 0 1.1-.7 2-2.1.9-1.4 1.4-2.5 1.5-3.2.1-1.2-.3-1.8-1.5-1.8-.5 0-1 .1-1.6.3 1-3.4 3-5.1 6-5 2.2.1 3.3 1.5 3.1 4.4z"/></svg></a><a href="https://filmpolski.pl/fp/index.php/11140658" target="_blank" rel="noopener" aria-label="FilmPolski" title="FilmPolski"><img class="fp-logo" src="assets/filmpolski-czarny.png" alt="FilmPolski" width="250" height="40"></a><a href="https://www.imdb.com/name/nm7418330/" target="_blank" rel="noopener" aria-label="IMDb" title="IMDb"><svg viewBox="0 0 24 24"><rect x="0.5" y="5" width="23" height="14" rx="2.5"/><text x="12" y="15.6" text-anchor="middle" font-size="8.6" font-weight="900" font-family="Arial,sans-serif" fill="#fff">IMDb</text></svg></a><a href="https://pl.linkedin.com/in/sztukjakub" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.8v1.3h.1c.4-.7 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19z"/></svg></a><a href="https://www.instagram.com/jackob_art_dp/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="www" href="https://jakubsztuk.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.2 8.5 8.2 12s1.2 6.7 3.8 9.5"/></svg><span>jakubsztuk.com</span></a></p>
   </div>
-  <img class="foto" src="assets/jakub-portret-ostra-krawedz.png" width="1100" height="1262" alt="Jakub Sztuk, portret">
+  <img class="hero-img" src="assets/jakub-portret-ostra-krawedz.png" width="1100" height="1262" alt="Jakub Sztuk, portret">
 </main>
+
+<dialog class="film-okno" id="film" aria-label="Film: Jakub Sztuk">
+  <button class="zamknij" type="button">Zamknij ✕</button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
+<script>
+(function(){
+  document.querySelectorAll("[data-link]").forEach(function(a){ a.href = LINKI[a.dataset.link]; });
+  var okno = document.getElementById("film"), wideo = okno.querySelector("video");
+  document.querySelector('[data-link="film"]').addEventListener("click", function(e){
+    if (!okno.showModal) return;            // stara przeglądarka: otwórz plik bezpośrednio
+    e.preventDefault();
+    if (!wideo.src) wideo.src = LINKI.film;
+    okno.showModal();
+    wideo.play().catch(function(){});
+  });
+  function zamknij(){ wideo.pause(); if (okno.open) okno.close(); }
+  okno.querySelector(".zamknij").addEventListener("click", zamknij);
+  okno.addEventListener("click", function(e){ if (e.target === okno) zamknij(); });
+  okno.addEventListener("close", function(){ wideo.pause(); });
+})();
+</script>
 </body>
 </html>
